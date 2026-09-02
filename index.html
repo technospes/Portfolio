@@ -8,12 +8,13 @@
     <link rel="preload" href="/models/Finale%20Version%2016.glb" as="fetch" crossorigin="anonymous" />
     <link rel="preload" href="/draco/draco_wasm_wrapper.js" as="script" />
     <link rel="preload" href="/draco/draco_decoder.wasm" as="fetch" crossorigin="anonymous" />
-    <meta property="og:title" content="Ayush Shukla"/>
+    
+    <meta property="og:title" content="Ayush Shukla - AI/ML Engineer"/>
     <meta name="description" content="Ayush Shukla 3D Portfolio - AI Engineer & Unity Developer"/>
-    <meta property="og:description" content="Ayush Shukla Portfolio"/>
-    <meta property="og:url" content=""/>
-    <meta property="og:image" content="https://github.com/technospes"/>
-    <meta name="twitter:card" content="summary"/>
+    <meta property="og:description" content="Production-grade real-time Computer Vision, RAG systems, and AR/VR development."/>
+    <meta property="og:url" content="https://github.com/technospes"/>
+    <meta property="og:image" content="https://github.com/technospes/Portfolio/raw/main/public/social/screenshot.png"/>
+    <meta name="twitter:card" content="summary_large_image"/>
     
     <style>
       .nav-container {
@@ -110,7 +111,6 @@
       }
       .nav-item.active-nav-link::after { transform: scaleX(1); box-shadow: none; }
 
-      /* Integrated Light/Dark Mode Switch Customization */
       .toggle-bar {
         position: relative !important;
         top: unset !important;
@@ -130,7 +130,7 @@
         .nav-item::after { left: 6px; right: 6px; }
         .toggle-bar { transform: scale(0.75); }
       }
-      /* --- Volume Slider Hover Effect --- */
+      
       .volume-container {
         display: flex;
         align-items: center;
@@ -145,28 +145,171 @@
         margin-left: 0;
       }
 
-      /* Expand the slider when hovering over the container */
       .volume-container:hover .volume-slider {
-        width: 70px; /* Small, minimal horizontal slider */
+        width: 70px;
         opacity: 1;
         margin-left: 8px;
+      }
+
+      .project-page {
+        display: none;
+        opacity: 0;
+        transform-origin: center;
+        will-change: transform, opacity;
+      }
+
+      .project-page.active {
+        display: block;
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) scale(1);
+        transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.1), opacity 0.3s ease-out;
+      }
+
+      .project-page.flip-left {
+        display: block;
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-90deg) scale(0.95);
+        transition: transform 0.25s ease-in, opacity 0.2s ease-in;
+      }
+
+      .project-page.flip-right {
+        display: block;
+        opacity: 0;
+        transform: perspective(1200px) rotateY(90deg) scale(0.95);
+        transition: transform 0.25s ease-in, opacity 0.2s ease-in;
+      }
+
+      .projects-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 40px;
+      }
+
+      .pagination-btn {
+        background: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        border-radius: 50%;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        color: inherit;
+      }
+
+      .dark-theme .pagination-btn {
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .pagination-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .pagination-btn:disabled {
+        opacity: 0.2;
+        cursor: not-allowed;
+      }
+
+      .pagination-btn:not(:disabled):hover {
+        background: var(--color-blue);
+        border-color: var(--color-blue);
+        color: #ffffff;
+        transform: scale(1.05);
+      }
+
+      .pagination-indicator {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+
+      .project-title-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* Update the existing project-icon class to hide overflowing image corners */
+      .project-icon {
+        width: 48px;
+        height: 48px;
+        background: rgba(56, 182, 255, 0.1);
+        border: 1px solid rgba(56, 182, 255, 0.2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: hidden; /* CRITICAL: Clips the image to the rounded corners */
+      }
+
+      /* Add this new class for the images */
+      .project-logo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Ensures the logo fills the box cleanly */
+      }
+
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 48px; 
+        margin-bottom: 16px;
+      }
+
+      .project-header:first-of-type {
+        margin-top: 0;
+      }
+
+      .section-text {
+        opacity: 0.85; 
       }
     </style>
   </head>
   <body class="light-theme">
+
+    <svg style="display: none;">
+      <symbol id="icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+      </symbol>
+      <symbol id="icon-preview" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </symbol>
+      <symbol id="icon-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+        <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+      </symbol>
+      <symbol id="icon-viewfinder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>
+      </symbol>
+      <symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+      </symbol>
+      <symbol id="icon-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+      </symbol>
+    </svg>
     
     <div id="main-nav-container" class="nav-container shift-center">
       <div class="header-dock-wrapper">
         <nav class="nav-dock">
           <div class="nav-links">
-            <a href="#" class="nav-item active-nav-link" data-target="hero-top" title="Home">
+            <a href="#" class="nav-item active-nav-link" aria-label="Home" data-target="hero-top" title="Home">
               <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
             </a>
             <a href="#about-me-section" class="nav-item" data-target="about-me-section">About Me</a>
             <a href="#projects-section" class="nav-item" data-target="projects-section">Projects</a>
             <a href="#work-experience-section" class="nav-item" data-target="work-experience-section">Experience</a>
             <a href="#contact-section" class="nav-item" data-target="contact-section">Contact</a>
-            <a href="/_Ayush_Shukla.pdf" download="Ayush_Shukla_Resume.pdf" class="nav-item" style="color: #38B6FF; font-weight: 600; padding-right: 4px;">Resume ⬇</a>
+            <a href="/Ayush_Shukla_Resume.pdf" download="Ayush_Shukla_Resume.pdf" class="nav-item" style="color: #38B6FF; font-weight: 600; padding-right: 4px;">Resume ⬇</a>
           </div>
         </nav>
 
@@ -174,11 +317,11 @@
           <div class="sun-wrapper">
             <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20"><path fill="currentColor" d="M12 5Q11.575 5 11.288 4.712Q11 4.425 11 4V2Q11 1.575 11.288 1.287Q11.575 1 12 1Q12.425 1 12.713 1.287Q13 1.575 13 2V4Q13 4.425 12.713 4.712Q12.425 5 12 5ZM16.95 7.05Q16.675 6.775 16.675 6.362Q16.675 5.95 16.95 5.65L18.35 4.225Q18.65 3.925 19.062 3.925Q19.475 3.925 19.775 4.225Q20.05 4.5 20.05 4.925Q20.05 5.35 19.775 5.625L18.35 7.05Q18.075 7.325 17.65 7.325Q17.225 7.325 16.95 7.05ZM20 13Q19.575 13 19.288 12.712Q19 12.425 19 12Q19 11.575 19.288 11.287Q19.575 11 20 11H22Q22.425 11 22.712 11.287Q23 11.575 23 12Q23 12.425 22.712 12.712Q22.425 13 22 13ZM12 23Q11.575 23 11.288 22.712Q11 22.425 11 22V20Q11 19.575 11.288 19.288Q11.575 19 12 19Q12.425 19 12.713 19.288Q13 19.575 13 20V22Q13 22.425 12.713 22.712Q12.425 23 12 23ZM5.65 7.05 4.225 5.65Q3.925 5.35 3.925 4.925Q3.925 4.5 4.225 4.225Q4.5 3.95 4.925 3.95Q5.35 3.95 5.625 4.225L7.05 5.65Q7.325 5.925 7.325 6.35Q7.325 6.775 7.05 7.05Q6.75 7.325 6.35 7.325Q5.95 7.325 5.65 7.05ZM18.35 19.775 16.95 18.35Q16.675 18.05 16.675 17.638Q16.675 17.225 16.95 16.95Q17.225 16.675 17.638 16.675Q18.05 16.675 18.35 16.95L19.775 18.35Q20.075 18.625 20.062 19.05Q20.05 19.475 19.775 19.775Q19.475 20.075 19.05 20.075Q18.625 20.075 18.35 19.775ZM2 13Q1.575 13 1.288 12.712Q1 12.425 1 12Q1 11.575 1.288 11.287Q1.575 11 2 11H4Q4.425 11 4.713 11.287Q5 11.575 5 12Q5 12.425 4.713 12.712Q4.425 13 4 13ZM4.225 19.775Q3.95 19.5 3.95 19.075Q3.95 18.65 4.225 18.375L5.65 16.95Q5.925 16.675 6.338 16.675Q6.75 16.675 7.05 16.95Q7.35 17.25 7.35 17.663Q7.35 18.075 7.05 18.375L5.65 19.775Q5.35 20.075 4.925 20.075Q4.5 20.075 4.225 19.775ZM12 18Q9.5 18 7.75 16.25Q6 14.5 6 12Q6 9.5 7.75 7.75Q9.5 6 12 6Q14.5 6 16.25 7.75Q18 9.5 18 12Q18 14.5 16.25 16.25Q14.5 18 12 18ZM12 16Q13.65 16 14.825 14.825Q16 13.65 16 12Q16 10.35 14.825 9.175Q13.65 8 12 8Q10.35 8 9.175 9.175Q8 10.35 8 12Q8 13.65 9.175 14.825Q10.35 16 12 16Z"/></svg>
           </div>
-          <button class="toggle-button">
+          <button class="toggle-button" aria-label="Toggle Theme">
             <div class="toggle-circle"></div>
           </button>
           <div class="moon-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20"><path fill="currentColor" d="M12 21Q8.25 21 5.625 18.375Q3 15.75 3 12Q3 8.25 5.625 5.625Q8.25 3 12 3Q12.35 3 12.688 3.025Q13.025 3.05 13.35 3.1Q12.325 3.825 11.713 4.987Q11.1 6.15 11.1 7.5Q11.1 9.75 12.675 11.325Q14.25 12.9 16.5 12.9Q17.875 12.9 19.025 12.287Q20.175 11.675 20.9 10.65Q20.95 10.975 20.975 11.312Q21 11.65 21 12Q21 15.75 18.375 18.375Q15.75 21 12 21ZM12 19Q14.2 19 15.95 17.788Q17.7 16.575 18.5 14.625Q18 14.75 17.5 14.825Q17 14.9 16.5 14.9Q13.425 14.9 11.262 12.738Q9.1 10.575 9.1 7.5Q9.1 7 9.175 6.5Q9.25 6 9.375 5.5Q7.425 6.3 6.213 8.05Q5 9.8 5 12Q5 14.9 7.05 16.95Q9.1 19 12 19ZM11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Z"/></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" height="20" width="20"><path fill="currentColor" d="M12 21Q8.25 21 5.625 18.375Q3 15.75 3 12Q3 8.25 5.625 5.625Q8.25 3 12 3Q12.35 3 12.688 3.025Q13.025 3.05 13.35 3.1Q12.325 3.825 11.713 4.987Q11.1 6.15 11.1 7.5Q11.1 9.75 12.675 11.325Q14.25 12.9 16.5 12.9Q17.875 12.9 19.025 12.287Q20.175 11.675 20.9 10.65Q20.95 10.975 20.975 11.312Q21 11.65 21 12Q21 15.75 18.375 18.375Q15.75 21 12 21ZM12 19Q14.2 19 15.95 17.788Q17.7 16.575 18.5 14.625Q18 14.75 17.5 14.825Q17 14.9 16.5 14.9Q13.425 14.9 11.262 12.738Q9.1 10.575 9.1 7.5Q9.1 7 9.175 6.5Q9.25 6 9.375 5.5Q7.425 6.3 6.213 8.05Q5 9.8 5 12Q5 14.9 7.05 16.95Q9.1 19 12 19ZM11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Q11.75 12.25 11.75 12.25Z"/></svg>
           </div>
         </div>
       </div>
@@ -217,23 +360,28 @@
 
           <div class="diagonal-marquee top-left-marquee">
               <div class="marquee-track">
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AURA</div><div class="snippet-wrapper"><img src="/Code_Snippet_Jarvis.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 12 &nbsp;&nbsp; 🍴 2</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AgriFixAR</div><div class="snippet-wrapper"><img src="/Code_Snippet_AgriFix.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 8 &nbsp;&nbsp; 🍴 1</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / StrikeSync</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 15 &nbsp;&nbsp; 🍴 3</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AURA</div><div class="snippet-wrapper"><img src="/Code_Snippet_Jarvis.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 12 &nbsp;&nbsp; 🍴 2</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AgriFixAR</div><div class="snippet-wrapper"><img src="/Code_Snippet_AgriFix.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 8 &nbsp;&nbsp; 🍴 1</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / StrikeSync</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 15 &nbsp;&nbsp; 🍴 3</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / AURA</div><div class="snippet-wrapper"><img src="/Code_Snippet_Jarvis.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 12 &nbsp;&nbsp; 🍴 2</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / AgriFixAR</div><div class="snippet-wrapper"><img src="/Code_Snippet_AgriFix.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 8 &nbsp;&nbsp; 🍴 1</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / StrikeSync</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 15 &nbsp;&nbsp; 🍴 3</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / BharatLok AR</div><div class="snippet-wrapper"><img src="/Code_Snippet_BharatLok.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 9 &nbsp;&nbsp; 🍴 2</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / MapARly</div><div class="snippet-wrapper"><img src="/Code_Snippet_MapARly.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 11 &nbsp;&nbsp; 🍴 3</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / ParleyAlly</div><div class="snippet-wrapper"><img src="/Code_Snippet_ParleyAlly.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 6 &nbsp;&nbsp; 🍴 1</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / DistribuFlow</div><div class="snippet-wrapper"><img src="/Code_Snippet_DistribuFlow.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 14 &nbsp;&nbsp; 🍴 4</div></div></div>
+                <!-- Added CoachSaab to Marquee -->
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / CoachSaab</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 10 &nbsp;&nbsp; 🍴 1</div></div></div>
               </div>
             </div>
 
             <div class="diagonal-marquee bottom-right-marquee">
               <div class="marquee-track track-reverse">
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / StrikeSync</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 15 &nbsp;&nbsp; 🍴 3</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AgriFixAR</div><div class="snippet-wrapper"><img src="/Code_Snippet_AgriFix.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 8 &nbsp;&nbsp; 🍴 1</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AURA</div><div class="snippet-wrapper"><img src="/Code_Snippet_Jarvis.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 12 &nbsp;&nbsp; 🍴 2</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / StrikeSync</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 15 &nbsp;&nbsp; 🍴 3</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AgriFixAR</div><div class="snippet-wrapper"><img src="/Code_Snippet_AgriFix.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 8 &nbsp;&nbsp; 🍴 1</div></div></div>
-                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg> technospes / AURA</div><div class="snippet-wrapper"><img src="/Code_Snippet_Jarvis.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 12 &nbsp;&nbsp; 🍴 2</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / DistribuFlow</div><div class="snippet-wrapper"><img src="/Code_Snippet_DistribuFlow.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 14 &nbsp;&nbsp; 🍴 4</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / ParleyAlly</div><div class="snippet-wrapper"><img src="/Code_Snippet_ParleyAlly.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 6 &nbsp;&nbsp; 🍴 1</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / MapARly</div><div class="snippet-wrapper"><img src="/Code_Snippet_MapARly.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 11 &nbsp;&nbsp; 🍴 3</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / BharatLok AR</div><div class="snippet-wrapper"><img src="/Code_Snippet_BharatLok.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 9 &nbsp;&nbsp; 🍴 2</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / StrikeSync</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #f34b7d;"></span> C#</div><div>⭐ 15 &nbsp;&nbsp; 🍴 3</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / AgriFixAR</div><div class="snippet-wrapper"><img src="/Code_Snippet_AgriFix.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 8 &nbsp;&nbsp; 🍴 1</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / AURA</div><div class="snippet-wrapper"><img src="/Code_Snippet_Jarvis.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 12 &nbsp;&nbsp; 🍴 2</div></div></div>
+                <div class="github-flat-card"><div class="card-header"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg> technospes / CoachSaab</div><div class="snippet-wrapper"><img src="/Code_Snippet_StrikeSync.png" class="snippet-img" /></div><div class="card-footer"><div style="display: flex; align-items: center;"><span class="lang-dot" style="background-color: #3572A5;"></span> Python</div><div>⭐ 10 &nbsp;&nbsp; 🍴 1</div></div></div>
               </div>
             </div>
         </section>
@@ -290,7 +438,6 @@
           <div class="section-intro-wrapper blue-text blue-border">
             <h1 class="section-title blue-text blue-border">
               <span class="section-title-text blue-text">My Projects</span>
-              <!-- <div class="section-title-decoration styleOne blue-border"></div> -->
               <div class="section-title-decoration styleTwo blue-border"></div>
               <div class="section-title-decoration styleThree blue-background blue-border"></div>
             </h1>
@@ -298,58 +445,214 @@
           </div>
 
           <div class="section-detail-wrapper">
-            <div class="project-header">
-              <h3 class="section-heading" style="margin-top: 0;">AURA — Vision-Language AI Agent</h3>
-              <div class="project-actions">
-                <a href="https://github.com/technospes/AURA_Project" target="_blank" class="project-action-btn github-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  GitHub
-                </a>
-                <button class="project-action-btn preview-btn" data-video-src="/videos/aura-demo.mp4">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  View Preview
-                </button>
-              </div>
-            </div>
-            <p class="section-text">Built a real-time multimodal AI agent integrating vision (OpenCV + MediaPipe) and voice (Whisper + LLM APIs), achieving a smooth 60 FPS profile using threaded pipelines and non-blocking asynchronous inference systems.</p>
-            <p class="section-text">• Implemented gesture-driven OS navigation (cursor control, typing, application management) configured with temporal smoothing and adaptive noise filtering to retain precision across rapid motion.</p>
-            <p class="section-text">• Formulated an asynchronous voice and tool-calling infrastructure running concurrent execution states within strict standard laptop memory ceilings (&lt;4 GB RAM, CPU fallback).</p>
-            <br>
+            
+            <!-- PAGE 1: Existing Projects -->
+            <div class="project-page active" data-page="1">
 
-            <div class="project-header">
-              <h3 class="section-heading">AgriFix AI — Multimodal Repair Assistant</h3>
-              <div class="project-actions">
-                <a href="https://github.com/technospes/AgriFixAR-Pocket_Mechanic" target="_blank" class="project-action-btn github-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  GitHub
-                </a>
-                <button class="project-action-btn preview-btn" data-video-src="/videos/agrifix-demo.mp4">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  View Preview
-                </button>
+              <!------------------------ Project 1 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/Project_AURA_logo.png" alt="AURA Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">AURA — Vision-Language AI Agent</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/AURA_Project" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/project-aura-demo.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
               </div>
+              <p class="section-text">• Built a real-time multimodal AI agent integrating vision (OpenCV + MediaPipe) and voice (Whisper + LLM APIs), achieving a smooth 60 FPS profile using threaded pipelines and non-blocking asynchronous inference systems.</p>
+              <p class="section-text">• Implemented gesture-driven OS navigation (cursor control, typing, application management) configured with temporal smoothing and adaptive noise filtering to retain precision across rapid motion.</p>
+              <p class="section-text">• Formulated an asynchronous voice and tool-calling infrastructure running concurrent execution states within strict standard laptop memory ceilings (&lt;4 GB RAM, CPU fallback).</p>
+              
+              <!------------------------ Project 2 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/AgriFixAR_logo.png" alt="AgriFix AI Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">AgriFix AI — Multimodal Repair Assistant</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/AgriFixAR-Pocket_Mechanic" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/Agrifixar-Demo-Video.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
+              </div>
+              <p class="section-text">• Developed a multimodal AI processing pipeline (Whisper → MobileCLIP → ChromaDB → Gemini) delivering dynamic, context-aware mechanical guidance generated directly from audio-visual farm inputs.</p>
+              <p class="section-text">• Highly optimized vector retrieval layers (&lt;100 ms) and reliable structured extraction schemes capable of filtering out extreme environmental noise and adversarial prompt-injections.</p>
+              <p class="section-text">• Containerized backend services built on FastAPI using robust input-validation structures for portable, deterministic deployments via Docker.</p>
+              
+              <!------------------------ Project 3 (CoachSaab Fixed) ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/CoachSaab_AI.png" alt="CoachSaab Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">CoachSaab — CV Based Form Corrector</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/CoachSaab-backend" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/coachsaab-demo.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
+              </div>
+              <p class="section-text">• Engineered an AI-powered fitness and sports coaching mobile application using real-time computer vision, pose estimation, and biomechanics-based analysis to detect movement quality and provide instant form corrections.</p>
+              <p class="section-text">• Implemented on-device pose tracking and deterministic form analysis for real-time exercise, yoga, and sports movement feedback.</p>
+              <p class="section-text">• Built a Flutter + FastAPI architecture with PostgreSQL/Supabase and Groq-powered AI for personalized coaching, workout insights, and performance reports.</p>
             </div>
-            <p class="section-text">Developed a multimodal AI processing pipeline (Whisper → MobileCLIP → ChromaDB → Gemini) delivering dynamic, context-aware mechanical guidance generated directly from audio-visual farm inputs.</p>
-            <p class="section-text">• Highly optimized vector retrieval layers (&lt;100 ms) and reliable structured extraction schemes capable of filtering out extreme environmental noise and adversarial prompt-injections.</p>
-            <p class="section-text">• Containerized backend services built on FastAPI using robust input-validation structures for portable, deterministic deployments via Docker.</p>
-            <br>
 
-            <div class="project-header">
-              <h3 class="section-heading">StrikeSync — Real-Time Motion Capture Engine</h3>
-              <div class="project-actions">
-                <a href="https://github.com/technospes/StrikeSync_Project" target="_blank" class="project-action-btn github-btn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  GitHub
-                </a>
-                <button class="project-action-btn preview-btn" data-video-src="/videos/strikesync-demo.mp4">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                  View Preview
-                </button>
+            <!-- PAGE 2: Additional Projects -->
+            <div class="project-page" data-page="2">
+
+              <!------------------------ Project 4 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/DistribuFlow_Logo.png" alt="DistribuFlow Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">DistribuFlow — AI-Powered Order Management</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/DistribuFlow" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/Distribuflow.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
               </div>
+              <p class="section-text">• Developed agentic AI-powered distributor order management system automating conversational order processing through WhatsApp in Hindi, English, and Hinglish.</p>
+              <p class="section-text">• Built LangGraph-based agent with deterministic product resolution, fuzzy matching, and confidence-based routing to prevent SKU hallucinations.</p>
+              <p class="section-text">• Implemented complete order lifecycle with credit validation, manager approval workflow, and automated PDF invoice generation via n8n automation.</p>
+
+              <!------------------------ Project 5 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/Strike_Sync_logo.png" alt="StrikeSync Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">StrikeSync — Real-Time Motion Capture Engine</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/StrikeSync_Project" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/strikesync-demo.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
+              </div>
+              <p class="section-text">• Architected an ultra-low latency skeletal tracking motion pipeline streaming motion vectors directly across diverse engines (Python → Node.js → Unity) at 30+ FPS without proprietary hardware tracking.</p>
+              <p class="section-text">• Leveraged CUDA-accelerated YOLO models paired with intelligent adaptive frame skipping, optimizing workflows for both discrete high-end GPUs and CPU edge fallbacks.</p>
+              <p class="section-text">• Implemented lightweight serialization over high-frequency UDP pipelines integrated with custom threshold data-smoothing to neutralize frame drops and network jitter.</p>
+              
+              <!------------------------ Project 6 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/BharatLokAR_Logo.png" alt="BharatLok AR Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">BharatLok AR — Cultural Heritage AR Experience</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/BharatLok" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/Bharatlok-Project-Demonstration-Compressed.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
+              </div>
+              <p class="section-text">• Developed a mobile AR application transforming Indian heritage site visits into immersive experiences with photorealistic 3D reconstructions overlaid on real monuments.</p>
+              <p class="section-text">• Integrated Google Gemini API for conversational AI tour guide, enabling natural language queries about historical sites.</p>
+              <p class="section-text">• Implemented Google Cloud Anchors for shared multi-user AR experiences and Firebase for dynamic content delivery.</p>
             </div>
-            <p class="section-text">Architected an ultra-low latency skeletal tracking motion pipeline streaming motion vectors directly across diverse engines (Python → Node.js → Unity) at 30+ FPS without proprietary hardware tracking.</p>
-            <p class="section-text">• Leveraged CUDA-accelerated YOLO models paired with intelligent adaptive frame skipping, optimizing workflows for both discrete high-end GPUs and CPU edge fallbacks.</p>
-            <p class="section-text">• Implemented lightweight serialization over high-frequency UDP pipelines integrated with custom threshold data-smoothing to neutralize frame drops and network jitter.</p>
+
+            <!-- PAGE 3: Additional Projects -->
+            <div class="project-page" data-page="3">
+              
+              <!------------------------ Project 7 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/MapARly_Logo.png" alt="MapARly Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">MapARly — Geospatial AR Navigation</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/MapARly" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/maparly-demo.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
+              </div>
+              <p class="section-text">• Engineered an immersive AR navigation system combining Mapbox geospatial data with on-device YOLOv5n object detection for contextual environmental awareness.</p>
+              <p class="section-text">• Implemented GPU-accelerated inference via ONNX Runtime achieving real-time obstacle and object detection on mobile devices.</p>
+              <p class="section-text">• Developed spline-based 3D path rendering with object pooling and frustum culling for optimal mobile performance.</p>
+
+              <!------------------------ Project 8 ------------------------>
+              <div class="project-header">
+                <div class="project-title-wrapper">
+                  <div class="project-icon">
+                    <img src="/logos/ParleyAlly_Logo.png" alt="ParleyAlly Logo" class="project-logo-img">
+                  </div>
+                  <h3 class="section-heading">ParleyAlly — Legal Document Demystifier</h3>
+                </div>
+                <div class="project-actions">
+                  <a href="https://github.com/technospes/legal-demystifier-project" target="_blank" class="project-action-btn github-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-github"></use></svg>
+                    GitHub
+                  </a>
+                  <button class="project-action-btn preview-btn" data-video-src="/videos/parleyally-demo.mp4">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#icon-preview"></use></svg>
+                    View Preview
+                  </button>
+                </div>
+              </div>
+              <p class="section-text">• Built a Python-based backend service using OCR and Generative AI to transform complex legal documents into plain-language summaries.</p>
+              <p class="section-text">• Implemented RAG pipeline with PyPDF2 and Tesseract OCR for universal document ingestion and hallucination prevention.</p>
+              <p class="section-text">• Designed scalable Flask REST API for seamless integration with frontend applications.</p>
+            </div>
+
+            <!-- PAGINATION CONTROLS -->
+            <div class="projects-pagination">
+              <button id="prev-project-page" class="pagination-btn" aria-label="Previous Projects" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span id="project-page-indicator" class="pagination-indicator blue-text">1 / 3</span>
+              <button id="next-project-page" class="pagination-btn" aria-label="Next Projects">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+
           </div>
         </section>
         
@@ -363,7 +666,6 @@
           <div class="section-intro-wrapper green-text green-border">
             <h1 class="section-title green-text green-border">
               <span class="section-title-text green-text">Experience</span>
-              <!-- <div class="section-title-decoration styleOne green-border"></div> -->
               <div class="section-title-decoration styleTwo green-border"></div>
               <div class="section-title-decoration styleThree green-background green-border"></div>
             </h1>
@@ -398,7 +700,6 @@
           <div class="section-intro-wrapper blue-text blue-border">
             <h1 class="section-title blue-text blue-border">
               <span class="section-title-text blue-text">CONTACT</span>
-              <!-- <div class="section-title-decoration styleOne blue-border"></div> -->
               <div class="section-title-decoration styleTwo blue-border"></div>
               <div class="section-title-decoration styleThree blue-background blue-border"></div>
             </h1>
@@ -415,12 +716,12 @@
             
             <h3 class="section-heading">Linkedin</h3>
             <p class="section-text">Let's coordinate on industry-level AI integration paradigms or production engineering frameworks.</p>
-            <p style="margin-top: 12px;"><a href="https://www.linkedin.com/in/ayushshukla-ar/" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a></p>
+            <p style="margin-top: 12px;"><a href="https://www.linkedin.com/in/ayushshukla-ar/" target="_blank" aria-label="Visit LinkedIn Profile"><img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a></p>
             <br>
             
             <h3 class="section-heading">Github</h3>
             <p class="section-text">Explore full open-source setups for low-latency trackers, multithreaded pipelines, and robust system code layers.</p>
-            <p style="margin-top: 12px;"><a href="https://github.com/technospes" target="_blank"><img src="https://img.shields.io/badge/Github-12100E?logo=github&amp;logoColor=white" alt="GitHub"></a></p>
+            <p style="margin-top: 12px;"><a href="https://github.com/technospes" target="_blank" aria-label="Visit GitHub Profile"><img src="https://img.shields.io/badge/Github-12100E?logo=github&amp;logoColor=white" alt="GitHub"></a></p>
           </div>
         </section>
 
@@ -439,7 +740,6 @@
         const navItems = document.querySelectorAll(".nav-item[data-target]");
         const navContainer = document.getElementById("main-nav-container");
 
-        // Dynamically measure header size to maintain pixel-perfect bounding constraints
         const updateNavbarWidth = () => {
           const width = navContainer.querySelector('.header-dock-wrapper').offsetWidth;
           document.documentElement.style.setProperty('--nav-width', `${width}px`);
@@ -447,7 +747,6 @@
         updateNavbarWidth();
         window.addEventListener('resize', updateNavbarWidth);
 
-        // Smooth Scroll Handling
         navItems.forEach(item => {
           item.addEventListener("click", (e) => {
             const targetId = item.getAttribute("data-target");
@@ -458,7 +757,6 @@
           });
         });
 
-        // Intersection Observer for layout offsets
         const observerOptions = {
           root: null,
           rootMargin: "-30% 0px -50% 0px", 
@@ -497,7 +795,92 @@
         setTimeout(() => {
           sections.forEach(section => observer.observe(section));
         }, 0);
-        // --- Custom Video Player Logic ---
+
+        const projectPages = document.querySelectorAll('.project-page');
+        const prevProjectBtn = document.getElementById('prev-project-page');
+        const nextProjectBtn = document.getElementById('next-project-page');
+        const pageIndicator = document.getElementById('project-page-indicator');
+        let currentProjPage = 1;
+        let isAnimating = false;
+        const totalProjPages = projectPages.length;
+
+        const updateProjectPagination = (direction) => {
+          if (isAnimating) return;
+          isAnimating = true;
+
+          const outgoingPage = document.querySelector('.project-page.active');
+          const incomingPage = document.querySelector(`.project-page[data-page="${currentProjPage}"]`);
+
+          outgoingPage.classList.remove('active');
+          outgoingPage.classList.add(direction === 'next' ? 'flip-left' : 'flip-right');
+
+          setTimeout(() => {
+            outgoingPage.classList.remove('flip-left', 'flip-right');
+            incomingPage.classList.add(direction === 'next' ? 'flip-right' : 'flip-left');
+            
+            void incomingPage.offsetWidth; 
+
+            incomingPage.classList.remove('flip-left', 'flip-right');
+            incomingPage.classList.add('active');
+
+            setTimeout(() => { isAnimating = false; }, 350); 
+          }, 250); 
+
+          pageIndicator.textContent = `${currentProjPage} / ${totalProjPages}`;
+          prevProjectBtn.disabled = currentProjPage === 1;
+          nextProjectBtn.disabled = currentProjPage === totalProjPages;
+        };
+
+        if(prevProjectBtn && nextProjectBtn) {
+          prevProjectBtn.addEventListener('click', (e) => {
+            if (currentProjPage > 1 && !isAnimating) {
+              currentProjPage--;
+              updateProjectPagination('prev');
+            }
+            e.currentTarget.blur();
+          });
+
+          nextProjectBtn.addEventListener('click', (e) => {
+            if (currentProjPage < totalProjPages && !isAnimating) {
+              currentProjPage++;
+              updateProjectPagination('next');
+            }
+            e.currentTarget.blur();
+          });
+        }
+
+        const projectSectionWrapper = document.querySelector('#projects-section .section-detail-wrapper');
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        if (projectSectionWrapper) {
+          projectSectionWrapper.addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+          }, {passive: true});
+
+          projectSectionWrapper.addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+          }, {passive: true});
+        }
+
+        function handleSwipe() {
+          const swipeThreshold = 50; 
+          if (touchEndX + swipeThreshold < touchStartX) {
+            if (currentProjPage < totalProjPages && !isAnimating) {
+              currentProjPage++;
+              updateProjectPagination('next');
+            }
+          }
+          if (touchEndX - swipeThreshold > touchStartX) {
+            if (currentProjPage > 1 && !isAnimating) {
+              currentProjPage--;
+              updateProjectPagination('prev');
+            }
+          }
+        }
+
+
         const videoModal = document.getElementById("video-modal");
         const videoModalBg = document.querySelector(".video-modal-bg");
         const closeVideoBtn = document.getElementById("close-video-btn");
@@ -516,17 +899,19 @@
         const progressFill = document.getElementById("progress-fill");
         const timeDisplay = document.getElementById("time-display");
         const videoWrapper = document.querySelector(".video-wrapper");
+        
+        let lastFocusedElement;
 
-        // Open Modal
         document.querySelectorAll(".preview-btn").forEach(btn => {
           btn.addEventListener("click", () => {
+            lastFocusedElement = document.activeElement; 
             video.src = btn.getAttribute("data-video-src");
             videoModal.classList.remove("hidden");
             video.play();
+            video.focus(); 
           });
         });
 
-        // Close Modal
         const closeModal = () => {
           if (document.fullscreenElement) {
             document.exitFullscreen().catch(err => console.log(err));
@@ -534,11 +919,23 @@
           videoModal.classList.add("hidden");
           video.pause();
           video.src = ""; 
+          if(lastFocusedElement) {
+             lastFocusedElement.focus(); 
+          }
         };
         closeVideoBtn.addEventListener("click", closeModal);
         videoModalBg.addEventListener("click", closeModal);
 
-        // Play / Pause
+        let animationFrameId;
+
+        const updateProgress = () => {
+          if (video.duration) {
+            const progressPercent = (video.currentTime / video.duration) * 100;
+            progressFill.style.width = `${progressPercent}%`;
+          }
+          animationFrameId = requestAnimationFrame(updateProgress);
+        };
+
         const togglePlay = () => {
           if (video.paused) {
             video.play();
@@ -547,7 +944,6 @@
           }
         };
 
-        // Added .blur() here to drop focus after clicking
         playPauseBtn.addEventListener("click", (e) => {
           togglePlay();
           e.currentTarget.blur(); 
@@ -560,14 +956,15 @@
         video.addEventListener("play", () => {
           iconPlay.classList.add("hidden");
           iconPause.classList.remove("hidden");
+          animationFrameId = requestAnimationFrame(updateProgress); 
         });
         
         video.addEventListener("pause", () => {
           iconPlay.classList.remove("hidden");
           iconPause.classList.add("hidden");
+          cancelAnimationFrame(animationFrameId); 
         });
 
-        // Skip +5 / -5 seconds
         rewindBtn.addEventListener("click", (e) => {
             video.currentTime -= 5;
             e.currentTarget.blur();
@@ -577,7 +974,6 @@
             e.currentTarget.blur();
         });
 
-        // Volume & Mute Logic
         const updateMuteIcon = () => {
           if (video.muted || video.volume === 0) {
             iconUnmute.classList.add("hidden");
@@ -606,7 +1002,6 @@
           e.currentTarget.blur();
         });
 
-        // Fullscreen
         fullscreenBtn.addEventListener("click", (e) => {
           if (!document.fullscreenElement) {
             videoWrapper.requestFullscreen().catch(err => console.log(err));
@@ -616,35 +1011,29 @@
           e.currentTarget.blur();
         });
 
-        // --- KEYBOARD SHORTCUTS ---
         document.addEventListener('keydown', (e) => {
           if (videoModal.classList.contains("hidden")) return;
 
           switch(e.code) {
             case 'Space':
               e.preventDefault(); 
-              
-              // CRITICAL FIX: Ignores rapid firing if the spacebar is held down
               if (e.repeat) return; 
-
-              // Forcefully drop focus from anything else
-              if (document.activeElement) {
+              if (document.activeElement && document.activeElement !== video && document.activeElement !== playPauseBtn) {
                 document.activeElement.blur(); 
               }
-              
               togglePlay();
               break;
-              
+            case 'Escape':
+              closeModal();
+              break;
             case 'ArrowLeft':
               e.preventDefault();
               video.currentTime -= 5;
               break;
-              
             case 'ArrowRight':
               e.preventDefault();
               video.currentTime += 5;
               break;
-              
             case 'ArrowUp':
               e.preventDefault(); 
               video.volume = Math.min(1, video.volume + 0.1); 
@@ -652,7 +1041,6 @@
               video.muted = video.volume === 0;
               updateMuteIcon();
               break;
-              
             case 'ArrowDown':
               e.preventDefault(); 
               video.volume = Math.max(0, video.volume - 0.1); 
@@ -663,21 +1051,20 @@
           }
         });
 
-        // Time Formatting helper
         const formatTime = (timeInSeconds) => {
           const result = new Date(timeInSeconds * 1000).toISOString().substring(14, 19);
           return result.startsWith("00:") ? result.substring(3) : result;
         };
 
-        // Update Progress Bar & Time
         video.addEventListener("timeupdate", () => {
           if (!video.duration) return;
-          const progressPercent = (video.currentTime / video.duration) * 100;
-          progressFill.style.width = `${progressPercent}%`;
           timeDisplay.textContent = `${formatTime(video.currentTime)} / ${formatTime(video.duration)}`;
+          
+          if (video.paused) {
+            progressFill.style.width = `${(video.currentTime / video.duration) * 100}%`;
+          }
         });
 
-        // Click on Progress Bar to Seek
         progressContainer.addEventListener("click", (e) => {
           const rect = progressContainer.getBoundingClientRect();
           const clickX = e.clientX - rect.left;
@@ -687,13 +1074,14 @@
         });
       });
     </script>
-    <div id="video-modal" class="video-modal hidden">
+    
+    <div id="video-modal" class="video-modal hidden" role="dialog" aria-modal="true" aria-label="Video Player">
       <div class="video-modal-bg"></div>
       <div class="video-wrapper">
-        <button id="close-video-btn" class="close-video-btn">
+        <button id="close-video-btn" class="close-video-btn" aria-label="Close Video">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
-        <video id="custom-player" class="custom-player" src="" playsinline></video>
+        <video id="custom-player" class="custom-player" src="" playsinline preload="metadata" tabindex="-1"></video>
         
         <div class="video-controls">
           <div class="progress-bar-container" id="progress-container">
@@ -701,27 +1089,27 @@
           </div>
           <div class="control-buttons">
             <div class="left-controls">
-              <button id="play-pause-btn" class="control-btn">
+              <button id="play-pause-btn" class="control-btn" aria-label="Play or Pause">
                 <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
                 <svg id="icon-pause" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
               </button>
-              <button id="rewind-btn" class="control-btn" title="Rewind 5s">
+              <button id="rewind-btn" class="control-btn" title="Rewind 5s" aria-label="Rewind 5 seconds">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"></path></svg><span class="skip-text">-5s</span>
               </button>
-              <button id="forward-btn" class="control-btn" title="Forward 5s">
+              <button id="forward-btn" class="control-btn" title="Forward 5s" aria-label="Forward 5 seconds">
                 <span class="skip-text">+5s</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 17l5-5-5-5M6 17l5-5-5-5"></path></svg>
               </button>
               <div class="time-display" id="time-display">0:00 / 0:00</div>
             </div>
             <div class="right-controls">
               <div class="volume-container">
-                <button id="mute-btn" class="control-btn">
+                <button id="mute-btn" class="control-btn" aria-label="Mute or Unmute">
                   <svg id="icon-unmute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
                   <svg id="icon-mute" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="1" x2="1" y2="23"></line></svg>
                 </button>
-                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="1">
+                <input type="range" id="volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="1" aria-label="Volume">
               </div>
-              <button id="fullscreen-btn" class="control-btn">
+              <button id="fullscreen-btn" class="control-btn" aria-label="Toggle Fullscreen">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
               </button>
             </div>

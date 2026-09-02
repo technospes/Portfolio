@@ -8,6 +8,7 @@
 
 html, body{
   font-family: "Montserrat", sans-serif;
+  overflow: hidden;
 }
 
 h1,
@@ -1067,4 +1068,27 @@ svg{
 .hide-scroll-indicator {
   opacity: 0 !important;
   pointer-events: none;
+}
+
+.video-wrapper:fullscreen {
+  width: 100vw !important;
+  max-width: none !important;
+  height: 100vh !important;
+  border-radius: 0 !important;
+  background: #000;
+}
+
+.video-wrapper:fullscreen .custom-player {
+  max-height: 100vh !important;
+  height: 100% !important;
+  object-fit: contain; /* Keeps aspect ratio perfect without cropping */
+}
+
+body.dark-theme .preview-btn {
+  background: var(--color-text-dark, #f8fafc);
+  color: var(--color-background-dark, #1e293b);
+}
+
+body.dark-theme .preview-btn:hover {
+  background: #e2e8f0; /* Slight dim on hover to match GitHub button */
 }
